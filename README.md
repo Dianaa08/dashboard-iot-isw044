@@ -1,32 +1,26 @@
-# React + TypeScript + Vite
+# Dashboard IoT — Central de Sensores (mock)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Projeto React + TypeScript + Vite que simula uma central de sensores IoT.
 
-Currently, two official plugins are available:
+## O que faz
+- Exibe 4 sensores simulados: Temperatura, Umidade, Luminosidade e Nível de CO₂
+- Os valores são atualizados automaticamente a cada 2,5 segundos via `setInterval`
+- Componente `SensorCard` reutilizável, recebendo `nome`, `valor` e `unidade` via props
+- Layout responsivo com `flexbox`
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tecnologias
+- React
+- TypeScript
+- Vite
+- Vitest + Testing Library (testes)
 
-## React Compiler
+## Rodando localmente
+\`\`\`bash
+npm install
+npm run dev
+\`\`\`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Rodando os testes
+\`\`\`bash
+npx vitest run
+\`\`\`
