@@ -1,36 +1,48 @@
 import { useState, useEffect } from 'react';
-import SensorCard from './SensorCard';
+import SensorCard from './SensorCard.jsx';
+import './App.css';
+
+function gerarValorAleatorio(min, max, casasDecimais = 1) {
+  const valor = Math.random() * (max - min) + min;
+  return Number(valor.toFixed(casasDecimais));
+}
 
 function App() {
-  const [temperatura, setTemperatura] = useState(24.5);
+  const [sensores, setSensores] = useState([
+    { id: 1, nome: 'Temperatura', valor: 24.5, unidade: '°C', min: 18, max: 32 },
+    { id: 2, nome: 'Umidade', valor: 60, unidade: '%', min: 30, max: 90 },
+    { id: 3, nome: 'Luminosidade', valor: 400, unidade: 'lux', min: 0, max: 1000 },
+    { id: 4, nome: 'Nível de CO₂', valor: 420, unidade: 'ppm', min: 350, max: 1200 },
+  ]);
 
   useEffect(() => {
     const intervalo = setInterval(() => {
-      const novoValor = (20 + Math.random() * 10).toFixed(1);
-      setTemperatura(novoValor);
-    }, 2000);
+      setSensores((sensoresAtuais) =>
+        sensoresAtuais.map((sensor) => ({
+          ...sensor,
+          valor: gerarValorAleatorio(sensor.min, sensor.max),
+        }))
+      );
+    }, 2500);
 
-    return () => clearInterval(intervalo); // limpeza ao desmontar o componente
-  }, []); // [] = executa só uma vez, quando o componente monta
+    return () => clearInterval(intervalo);
+  }, []);
 
   return (
-    <div style={{ fontFamily: 'sans-serif', padding: 24 }}>
-      <SensorCard nome="Temperatura" valor={temperatura} unidade="°C" />
+    <div className="dashboard">
+      <h1>Central de Sensores IoT</h1>
+      <div className="sensor-lista">
+        {sensores.map((sensor) => (
+          <SensorCard
+            key={sensor.id}
+            nome={sensor.nome}
+            valor={sensor.valor}
+            unidade={sensor.unidade}
+          />
+        ))}
+      </div>
     </div>
   );
 }
-
-const [sensores, setSensores] = useState([
-  { id: 1, nome: 'Temperatura', valor: 24.5, unidade: '°C' },
-  { id: 2, nome: 'Umidade',     valor: 60,   unidade: '%'  },
-  { id: 3, nome: 'Luminosidade',valor: 300,  unidade: 'lux'},
-]);
-
-// ...dentro do return:
-<div style={{ display: 'flex', gap: 16 }}>
-  {sensores.map(s => (
-    <SensorCard key={s.id} nome={s.nome} valor={s.valor} unidade={s.unidade} />
-  ))}
-</div>
 
 export default App;
